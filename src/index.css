@@ -1,0 +1,85 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-void: #03050c;
+  --hud-glass: rgba(8, 12, 24, 0.56);
+  --hud-border: rgba(243, 201, 105, 0.24);
+  --starlight: #f7f4ec;
+  --celestial-gold: #f3c969;
+  --astral-cyan: #5fe4e8;
+  --biolume-emerald: #49e69b;
+  --forge-copper: #e89268;
+  --nebula-violet: #a78bfa;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #03050c;
+  color: #f7f4ec;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  touch-action: none;
+}
+
+.hud-glass {
+  background: var(--hud-glass);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.hud-gold-glass {
+  background: linear-gradient(135deg, rgba(16, 20, 36, 0.72), rgba(8, 11, 22, 0.62));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(243, 201, 105, 0.32);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.55), 0 0 32px rgba(243, 201, 105, 0.12), inset 0 1px 0 rgba(255, 240, 200, 0.14);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 24px rgba(243, 201, 105, 0.45), 0 2px 14px rgba(0, 0, 0, 0.85);
+}
+
+.text-glow-soft {
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9), 0 0 28px rgba(180, 210, 255, 0.25);
+}
+
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulseSlow 4s ease-in-out infinite;
+}
+
+/* Custom subtle scrollbars and smooth mobile finger-scrolling for the final letter */
+.letter-scroll {
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.letter-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+.letter-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.letter-scroll::-webkit-scrollbar-thumb {
+  background: rgba(243, 201, 105, 0.28);
+  border-radius: 999px;
+}
